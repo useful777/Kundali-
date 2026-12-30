@@ -23,10 +23,19 @@ button{font:600 1rem Mukta,sans-serif;border:0;border-radius:12px;padding:10px 1
 #theme{position:absolute;top:12px;left:12px;border:1px solid #fff8;color:#fff;border-radius:30px;padding:5px 12px}
 #lang{position:absolute;top:12px;right:12px;border:1px solid #fff8;color:#fff;border-radius:30px;padding:5px 14px}
 main{max-width:1090px;margin:auto;padding:16px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav button{font-size:.66rem;padding:5px 0;line-height:1.5;min-width:0}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{font-size:.78rem;padding:5px 0;line-height:1.5;min-width:0}
 nav button::before{display:block;font-size:1.15rem}
-nav [data-t=today]::before{content:"📅"}nav [data-t=kun]::before{content:"🪐"}nav [data-t=milan]::before{content:"💞"}nav [data-t=fest]::before{content:"🪔"}nav [data-t=gita]::before{content:"📖"}nav [data-t=arth]::before{content:"❓"}nav [data-t=bhakti]::before{content:"🙏"}
+nav [data-t=today]::before{content:"📅"}nav [data-t=kun]::before{content:"🪐"}nav [data-t=milan]::before{content:"💞"}nav [data-t=fest]::before{content:"🪔"}nav [data-t=gita]::before{content:"📖"}nav [data-t=arth]::before{content:"❓"}nav [data-t=bhakti]::before{content:"🙏"}nav #more::before{content:"☰"}
+nav [data-t=fest],nav [data-t=gita],nav [data-t=arth]{display:none}
+#sheet{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);max-width:420px;margin:auto}#sheet[hidden]{display:none}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}
+.agrid button{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px 8px;font-size:.9rem;box-shadow:var(--shadow)}.agrid button[hidden]{display:none}
+.pic{width:84px;height:84px;border-radius:50%;object-fit:cover}
+#reader{position:fixed;inset:0;z-index:40;background:var(--card);color:var(--ink);overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 60px;text-align:center}
+#reader .pic{width:150px;height:150px}#reader img.full{width:100%;max-width:420px;height:auto;max-height:65vh;object-fit:contain;border-radius:12px}#reader .bar2{position:sticky;top:0;display:flex;justify-content:space-between;gap:8px;background:var(--card);padding:6px 0}
+#reader .shlok{border:0;font-size:var(--rs,1.3rem)}
+.meter{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;margin:6px 0}.meter i{display:block;height:10px;border-radius:6px;background:var(--gold)}
 .help{margin-top:10px;font-size:.9rem;background:var(--tint);border-radius:10px;padding:8px 10px}.help summary{font-weight:600;color:var(--acc)}
 nav button[aria-current="true"],#go,#mgo,.act{background:var(--acc);color:var(--card)}
 section{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}
@@ -38,7 +47,8 @@ input,select{display:block;width:100%;font:600 1.05rem Mukta,sans-serif;color:va
 #tout,#out,#mout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
 .big,#tout>small,#out>small,#mout>small,.act,#out>p,#mout>p{grid-column:1/-1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
-h2{margin:0 0 10px;font-size:1.25rem;color:var(--acc);border-bottom:2px solid var(--gold);padding-bottom:6px}
+h2{margin:0 0 10px;font-size:1.25rem;color:var(--acc);border-bottom:1px solid var(--gold);padding-bottom:6px}
+.card>h2::before{content:"";display:inline-block;width:5px;height:1em;border-radius:3px;background:var(--gold);margin-right:8px;vertical-align:-.12em}
 table{width:100%;border-collapse:collapse}
 td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border:0}
@@ -96,10 +106,8 @@ small{color:var(--soft);display:block;margin-top:10px}
 .jump button[aria-pressed="true"]{background:var(--card);color:var(--acc);box-shadow:var(--shadow)}
 .off{display:none!important}.topdf .off{display:block!important}
 .scroll{overflow-x:auto}.scroll td{padding:6px 3px;text-align:center;width:auto;font-size:.8rem}
-h2{border-bottom-width:1px}
-.hero{background:linear-gradient(135deg,#3b1f4a,#6e0f14);color:#fff;border-color:var(--gold)}
+.big.hero{background:linear-gradient(135deg,#3b1f4a,#6e0f14);color:#fff;border-color:var(--gold);font-size:1.05rem;line-height:1.6;gap:14px;padding:16px}.hero svg{width:64px}
 .big.hero b{color:#ffd774}
-.big.hero{font-size:1.05rem;line-height:1.6;gap:14px;padding:16px}.hero svg{width:64px}
 .tiles b{font-size:1.05rem}
 @media print{.days,.jump{display:none!important}.off{display:block!important}}
 </style>
@@ -271,7 +279,7 @@ function show(){
  "<h2>लग्न जुळवणीसाठी माहिती</h2>"+table([["राशी स्वामी",RLORD[ra]],["गण",GAN[ni]],["नाडी",NADI[ni%6]],["योनी",lang=="en"?({"सिंह":"Lion","मेष":"Sheep"}[YONI[ni]]||YONI[ni]):YONI[ni]],
  ["मंगळ दोष",mang?"आहे (मंगळ स्थान "+house(P[2])+" मध्ये). रद्द होण्याचे नियम ज्योतिषाकडून तपासा.":"नाही (लग्न कुंडलीनुसार)"]])+
  `<h2>स्वभाव (सोप्या भाषेत)</h2><p>${RASHI[ra]} राशीचे लोक साधारणपणे ${SWABHAV[ra]} मानले जातात. ${RASHI[lag]} लग्नाचे लोक बाहेरून ${SWABHAV[lag]} वाटू शकतात.</p>
- <h2>महादशा</h2>`+table(dasha)+(anta.length?"<h2>सध्याच्या महादशेतील अंतर्दशा</h2>"+table(anta):"")+deep(d,P,house)+bhava(lag,P,house)+yogas(P,house)+gochar(ra)+tellKundali(ra,ni,lag,P,house,curL)+myDay(P,curL)+gitaCard(curL)+advanced(d,lat,lon,P,lag,asc)+'<button class="act" onclick="pdf(this)">PDF डाउनलोड करा</button><button class="act" onclick="share()">WhatsApp वर पाठवा</button>'+
+ <h2>महादशा</h2>`+table(dasha)+(anta.length?"<h2>सध्याच्या महादशेतील अंतर्दशा</h2>"+table(anta):"")+deep(d,P,house)+bhava(lag,P,house)+yogas(P,house)+gochar(ra)+tellKundali(ra,ni,lag,P,house,curL)+snapshot(P,lag,curL)+myDay(P,curL)+weekAhead(P)+gitaCard(curL)+advanced(d,lat,lon,P,lag,asc)+'<button class="act" onclick="pdf(this)">PDF डाउनलोड करा</button><button class="act" onclick="share()">WhatsApp वर पाठवा</button>'+
  "<small>"+(window.Astronomy?"गणित पद्धत: उच्च अचूकता":"गणित पद्धत: साधी (इंटरनेट नाही)")+"</small><small>ही गणिते अंदाजे (लाहिरी अयनांश, भारतीय वेळ) आहेत. तिथी, नक्षत्र किंवा लग्न बदलण्याच्या वेळेजवळ जन्म असेल तर छापील पंचांगाशी पडताळा. ज्योतिष ही श्रद्धेची गोष्ट आहे; महत्त्वाचे निर्णय फक्त त्यावर घेऊ नका.</small>";
 }
 $("go").onclick=show;
@@ -306,7 +314,7 @@ function today(){
  ["करण",k==0?"किंस्तुघ्न":k>=57?["शकुनी","चतुष्पाद","नाग"][k-57]:KAR[(k-1)%7]],
  ["चंद्र रास",RASHI[Math.floor(ms/30)]],["सूर्योदय",clock(rise)],["सूर्यास्त",clock(set)]])+
  "<h2>दिवसातील वेळा</h2>"+table([["अभिजित मुहूर्त",v==3?"बुधवारी मानत नाहीत":clock(mid-muh)+" ते "+clock(mid+muh)],
- ["राहू काळ",slot([8,2,7,5,6,4,3][v])],["यमगंड",slot([5,4,3,2,1,7,6][v])],["गुलिक काळ",slot([7,6,5,4,3,2,1][v])]])+extra(ds,lat,lon,rise,set,v)+tellDay(el,ms,rise,set,v)+moreDay(ds,lat,lon,rise,set,v)+dayDetail(ds,lat,lon,rise,set,v)+dayMaths(rise,lon)+'<button class="act" onclick="shareDay()">आजचं पंचांग WhatsApp वर पाठवा</button>';
+ ["राहू काळ",slot([8,2,7,5,6,4,3][v])],["यमगंड",slot([5,4,3,2,1,7,6][v])],["गुलिक काळ",slot([7,6,5,4,3,2,1][v])]])+extra(ds,lat,lon,rise,set,v)+tellDay(el,ms,rise,set,v)+moreDay(ds,lat,lon,rise,set,v)+dayMeaning(rise,v)+dayDetail(ds,lat,lon,rise,set,v)+dayMaths(rise,lon)+workedDay(rise)+workedSun(rise,set,v)+'<button class="act" onclick="shareDay()">आजचं पंचांग WhatsApp वर पाठवा</button>';
 }
 $("td").value=new Date(Date.now()+19800000).toISOString().slice(0,10);
 $("td").onchange=today;$("tc").onchange=()=>{try{localStorage.setItem("city",$("tc").value);}catch(e){}today();};
@@ -337,7 +345,7 @@ $("mgo").onclick=()=>{
  const sum=rows.reduce((t,r)=>t+r[1],0);
  $("mout").innerHTML=`<div class="big"><b>एकूण गुण: ${sum} / ३६</b><br>${sum<18?"१८ पेक्षा कमी. पारंपरिक पद्धतीत जुळणी कमी मानतात.":"१८ किंवा जास्त. पारंपरिक पद्धतीत जुळणी मान्य मानतात."}</div>`+
  table([["वधू",RASHI[b.r]+", "+NAK[b.n]],["वर",RASHI[g.r]+", "+NAK[g.n]],...rows.map(r=>[r[0],r[1]+" / "+r[2]])])+
- kootStory(rows)+doshaStory(b,g,rows)+southMatch(b.n,g.n)+"<small>अपवाद गुणांच्या बेरजेत धरलेले नाहीत. लग्नाचा निर्णय फक्त गुणांवर घेऊ नका.</small>";
+ kootGraph(rows)+kootStory(rows)+doshaStory(b,g,rows)+southMatch(b.n,g.n)+"<small>अपवाद गुणांच्या बेरजेत धरलेले नाहीत. लग्नाचा निर्णय फक्त गुणांवर घेऊ नका.</small>";
 };
 
 // भाषा: मराठी / English
@@ -606,7 +614,7 @@ function advanced(d,lat,lon,P,lag,asc){
  const av=ashtak(P,lag),sav=av[0].map((_,i)=>av.reduce((t,r)=>t+r[i],0));
  const grid=`<h2 data-no>${pick("अष्टकवर्ग","Ashtakavarga")}</h2><div class="scroll" data-no><table><tr><td></td>${P.slice(0,7).map(p=>`<td>${nm2(p.s)}</td>`).join("")}<td><b>${pick("एकूण","All")}</b></td></tr>${RASHI.map((r,i)=>`<tr><td>${nm2(r)}</td>${av.map(a=>`<td>${a[i]}</td>`).join("")}<td><b>${sav[i]}</b></td></tr>`).join("")}</table></div><small data-no>${pick("एकूण ३३७ बिंदू. एका राशीत २८ पेक्षा जास्त बिंदू अनुकूल मानतात.","337 points in all. A sign with more than 28 is considered favourable.")}</small>`;
  P.asc=asc;const SAV=ashtak(P,lag).reduce((t,r)=>r.map((x,i)=>x+(t[i]||0)),[]);
- return report(d,P,lag,SAV)+planetReading(P,lag)+vargaTable(P,asc)+deepMaths(d,lat,lon,P)+systems(d,lat,lon,P,lag,asc,div)+moreAdvanced(d,P,lag,asc,div)+div(pick("द्रेष्काण कुंडली (D3)","Drekkana (D3)"),d3)+div(pick("दशमांश कुंडली (D10)","Dashamsha (D10)"),d10)+tbl(pick("प्रगत गणित","Advanced maths"),rows)+tbl(pick("प्रगत गणित: ग्रह अंश आणि गती","Advanced: longitude and speed"),speed)+grid;
+ return report(d,P,lag,SAV)+savBars(SAV)+workedChart(d,P,lag,asc)+workedDasha(P)+planetReading(P,lag)+vargaTable(P,asc)+deepMaths(d,lat,lon,P)+systems(d,lat,lon,P,lag,asc,div)+moreAdvanced(d,P,lag,asc,div)+div(pick("द्रेष्काण कुंडली (D3)","Drekkana (D3)"),d3)+div(pick("दशमांश कुंडली (D10)","Dashamsha (D10)"),d10)+tbl(pick("प्रगत गणित","Advanced maths"),rows)+tbl(pick("प्रगत गणित: ग्रह अंश आणि गती","Advanced: longitude and speed"),speed)+grid;
 }
 // मंगळ दोष आणि अपवाद (r: मंगळ रास, ju: गुरू रास, base: लग्न किंवा चंद्र रास)
 function mangal(r,ju,base){const h=(r-base+12)%12+1;if(![1,4,7,8,12].includes(h))return{has:false,why:[]};const why=[];
@@ -746,7 +754,7 @@ async function verses(){if(gv)return gv;for(const u of GSRC){try{const r=await f
  list.forEach(v=>{const c=v.chapter_number||v.chapter_id;(m[c]=m[c]||[]).push([v.verse_number,String(v.text).trim()]);});
  if(Object.keys(m).length==18){Object.values(m).forEach(a=>a.sort((x,y)=>x[0]-y[0]));return gv=m;}}catch(e){}}throw 0;}
 function gita(){const box=$("gita");
- box.innerHTML=`<div class="big"><b>${pick("गीतेचा सार","Essence of the Gita")}</b><br>${essence()}<p class="shlok">${SHLOK}</p></div><div class="card"><h2>${pick("संपूर्ण सार","The full essence")}</h2><ol>${ESS.map(e=>"<li>"+pick(e[0],e[1])+"</li>").join("")}</ol></div><h2>${pick("१८ अध्याय","18 chapters")}</h2>`+GITA.map((c,i)=>`<details data-c="${i+1}"><summary>${i+1}. ${pick(c[0],c[3])} (${c[1]})</summary><p>${pick(c[2],c[4])}</p>${keyShlok(i)}<div></div></details>`).join("")+`<small>${pick("संस्कृत श्लोक gita/gita (public domain) मधून इंटरनेटवरून येतात. सारांश सोप्या भाषेत आपला आहे.","Sanskrit verses load from the public-domain gita/gita dataset. Summaries are this app's own.")}</small>`;
+ box.innerHTML=`<div class="big" style="text-align:center">${emblem("chakra",96)}<br><b>${pick("गीतेचा सार","Essence of the Gita")}</b><br>${essence()}<p class="shlok">${SHLOK}</p></div><div class="card"><h2>${pick("संपूर्ण सार","The full essence")}</h2><ol>${ESS.map(e=>"<li>"+pick(e[0],e[1])+"</li>").join("")}</ol></div><h2>${pick("१८ अध्याय","18 chapters")}</h2>`+GITA.map((c,i)=>`<details data-c="${i+1}"><summary><span style="display:inline-block;width:2em;height:2em;line-height:2em;border-radius:50%;background:#8c0b16;color:#ffe39a;text-align:center;margin-right:8px">${i+1}</span>${pick(c[0],c[3])} (${c[1]})</summary><p>${pick(c[2],c[4])}</p>${keyShlok(i)}<div></div></details>`).join("")+`<small>${pick("संस्कृत श्लोक gita/gita (public domain) मधून इंटरनेटवरून येतात. सारांश सोप्या भाषेत आपला आहे.","Sanskrit verses load from the public-domain gita/gita dataset. Summaries are this app's own.")}</small>`;
  box.querySelectorAll("details").forEach(x=>x.ontoggle=async()=>{const out=x.querySelector("div");if(!x.open||out.childElementCount)return;out.textContent=pick("श्लोक येत आहेत…","Loading verses…");
   try{const m=await verses();out.textContent="";m[x.dataset.c].forEach(([n,t])=>{const p=document.createElement("p");p.className="shlok";p.textContent=t;out.append(p);});}
   catch(e){out.textContent=pick("श्लोक आणता आले नाहीत. इंटरनेट तपासून अध्याय बंद करून पुन्हा उघडा.","Could not load verses. Check internet, close and reopen the chapter.");}});}
@@ -972,16 +980,85 @@ AARTI.push(["हनुमान चालीसा (गोस्वामी त
 वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
 शुभं करोति कल्याणम् आरोग्यं धनसंपदा । शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तुते ॥`]);
 const myAarti=()=>{try{return JSON.parse(localStorage.getItem("aarti")||"[]");}catch(e){return[];}};
-function bhakti(){const box=$("bhakti"),mine=myAarti(),all=[...AARTI,...mine];
- box.innerHTML=`<h2>${pick("आरत्या","Aartis")}</h2><p class="big">${pick("आजच्या वारासाठी: ","For today: ")+all[[0,1,0,3,4,2,5][new Date(Date.now()+19800000).getUTCDay()]][0]}</p><label>${pick("शोधा","Search")}<input id="aq" type="search" placeholder="${pick("गणपती, हनुमान…","गणपती, हनुमान…")}"></label><button class="alt" id="aopen">${pick("सगळं उघडा / बंद करा","Open / close all")}</button> <button class="alt" id="abig">${pick("अक्षर मोठं / लहान","Larger / smaller text")}</button>`+all.map((a,i)=>`<details data-a="${i}"><summary></summary><p class="shlok"></p></details>`).join("")+`<div class="card"><h2>${pick("तुमची आरती जोडा","Add your own")}</h2><label>${pick("नाव","Name")}<input id="an"></label><label>${pick("आरती","Text")}<textarea id="at" rows="5" style="width:100%;font:inherit"></textarea></label><button id="aadd">${pick("जतन करा","Save")}</button><small>${pick("तुमच्या आरत्या फक्त याच फोनवर राहतात. पाठभेद असू शकतात, घरच्या पुस्तकाशी जुळवा.","Saved only on this phone. Versions vary; check against your own book.")}</small></div>`;
- box.querySelectorAll("details[data-a]").forEach(d=>{const a=all[d.dataset.a];d.querySelector("summary").textContent=a[0];d.querySelector("p").textContent=a[1];});
- $("aq").oninput=()=>{const q=$("aq").value.trim();box.querySelectorAll("details[data-a]").forEach(d=>d.hidden=!!q&&!all[d.dataset.a].join(" ").includes(q));};
- $("aopen").onclick=()=>{const L=[...box.querySelectorAll("details[data-a]")],o=L.some(d=>!d.open);L.forEach(d=>d.open=o);};
- $("abig").onclick=()=>document.body.toggleAttribute("data-big");
+// देवांची साधी चिन्हं (स्वतः काढलेली SVG)
+function emblem(k,z=84){const g="#ffe39a",S=`fill="none" stroke="${g}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+ const A={modak:`<path d="M50 20C54 34 80 46 76 62C72 78 28 78 24 62C20 46 46 34 50 20Z" fill="${g}"/><path d="M50 28V72M40 40Q34 56 40 72M60 40Q66 56 60 72" stroke="#8c0b16" stroke-width="2" fill="none"/>`,
+ trishul:`<path d="M50 84V22M30 26Q28 52 50 52Q72 52 70 26M38 66H62" ${S}/>`,
+ lotus:`<path d="M50 24Q66 46 50 68Q34 46 50 24ZM22 40Q46 42 50 68Q28 70 22 40ZM78 40Q54 42 50 68Q72 70 78 40ZM24 76H76" ${S}/>`,
+ tilak:`<path d="M32 22V52Q32 76 50 76Q68 76 68 52V22" ${S}/><circle cx="50" cy="56" r="7" fill="${g}"/>`,
+ trio:`<circle cx="50" cy="34" r="14" ${S}/><circle cx="34" cy="62" r="14" ${S}/><circle cx="66" cy="62" r="14" ${S}/>`,
+ gada:`<circle cx="62" cy="36" r="18" fill="${g}"/><path d="M50 50L26 76M22 68L34 80" ${S}/>`,
+ diya:`<path d="M22 58Q50 86 78 58Z" fill="${g}"/><path d="M50 22Q64 40 50 52Q36 40 50 22Z" fill="#ff9d2e"/>`,
+ book:`<path d="M50 32Q36 22 20 28V72Q36 66 50 76Q64 66 80 72V28Q64 22 50 32V76" ${S}/>`,
+ chakra:`<circle cx="50" cy="50" r="30" ${S}/><circle cx="50" cy="50" r="7" fill="${g}"/><path d="M50 20V80M20 50H80M29 29L71 71M71 29L29 71" stroke="${g}" stroke-width="3"/>`,
+ om:`<text x="50" y="52" text-anchor="middle" dominant-baseline="central" style="font:700 62px 'Tiro Devanagari Marathi',serif;fill:#fff8e7">ॐ</text>`};
+ return `<svg class="pic" style="width:${z}px;height:${z}px" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#a5121e" stroke="#d99a1e" stroke-width="4"/><circle cx="50" cy="50" r="41" fill="none" stroke="#ffd36b" stroke-width="1.5"/>${A[k]||A.diya}</svg>`;}
+const ICON=["modak","trishul","lotus","tilak","trio","gada","diya","gada","book","modak","om"];
+// जुनी public domain चित्रं (आरतीचा क्रमांक: पत्ता). न आल्यास चिन्ह दिसतं.
+const WC=id=>`https://iiif.wellcomecollection.org/image/${id}/full/800%2C/0/default.jpg`;
+const GANPATI="https://commons.wikimedia.org/wiki/Special:FilePath/Ganapati1.jpg?width=600";
+const PHOTO={0:GANPATI,1:WC("V0045136"),2:WC("V0044985"),4:WC("V0045119"),9:GANPATI};
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName=="IMG"&&t.dataset.k)t.outerHTML=emblem(t.dataset.k,+t.dataset.z);},true);
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+function picture(a,i,z){const u=lsGet("pic:"+a[0]);return u&&u.startsWith("data:image/")?`<img class="pic" alt="" src="${u.replace(/"/g,"")}">`:PHOTO[i]?`<img class="pic${z>100?" full":""}" alt="" loading="lazy" data-k="${ICON[i]}" data-z="${z}" src="${PHOTO[i]}">`:emblem(ICON[i]||"diya",z);}
+let rs=1.3,opened=null;
+function closeReader(){const r=$("reader");if(r){r.remove();document.body.style.overflow="";}}
+addEventListener("popstate",closeReader);
+addEventListener("keydown",e=>{if(e.key=="Escape"&&$("reader"))history.back();});
+function reader(a,i){closeReader();const r=document.createElement("div");r.id="reader";r.dataset.no="";r.setAttribute("role","dialog");r.setAttribute("aria-modal","true");
+ r.innerHTML=`<div class="bar2"><button class="alt" id="rx">${pick("‹ मागे","‹ Back")}</button><span><button class="alt" id="rm">अ−</button> <button class="alt" id="rp">अ+</button></span></div>${picture(a,i,150)}${PHOTO[i]&&!lsGet("pic:"+a[0])?`<small style="display:block">${pick("जुनं public domain चित्र: ","Old public-domain print: ")}${PHOTO[i]==GANPATI?"Raja Ravi Varma Press, Wikimedia Commons":"Wellcome Collection"}</small>`:""}<h2></h2><p class="shlok"></p><label class="alt">${pick("या देवाचा तुमचा फोटो लावा","Use your own photo")}<input type="file" id="rf" accept="image/*"></label>`;
+ r.querySelector("h2").textContent=a[0];r.querySelector("p").textContent=a[1];r.style.setProperty("--rs",rs+"rem");document.body.append(r);document.body.style.overflow="hidden";
+ const size=x=>{rs=Math.min(2.4,Math.max(1,rs+x));r.style.setProperty("--rs",rs+"rem");};
+ $("rm").onclick=()=>size(-.15);$("rp").onclick=()=>size(.15);$("rx").onclick=()=>history.back();$("rx").focus();
+ $("rf").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=400;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,400,400);URL.revokeObjectURL(u);
+   try{localStorage.setItem("pic:"+a[0],c.toDataURL("image/jpeg",.8));r.querySelector(".pic").outerHTML=picture(a,i,150);bhakti();}catch(e){alert(pick("फोटो जतन झाला नाही.","Could not save the photo."));}};im.src=u;};}
+function openAarti(a,i){history.pushState({r:1},"");reader(a,i);}
+function bhakti(){const box=$("bhakti"),mine=myAarti(),all=[...AARTI,...mine],day=[0,1,0,3,4,2,5][new Date(Date.now()+19800000).getUTCDay()];
+ box.innerHTML=`<h2>${pick("आरत्या आणि स्तोत्रं","Aartis and hymns")}</h2><button class="alt" id="today_a">${pick("आजच्या वारासाठी: ","For today: ")+all[day][0]}</button><label>${pick("शोधा","Search")}<input id="aq" type="search"></label><div class="agrid">${all.map((a,i)=>`<button data-a="${i}">${picture(a,i<AARTI.length?i:99,84)}<span></span></button>`).join("")}</div><div class="card"><h2>${pick("तुमची आरती जोडा","Add your own")}</h2><label>${pick("नाव","Name")}<input id="an"></label><label>${pick("आरती","Text")}<textarea id="at" rows="5" style="width:100%;font:inherit"></textarea></label><button id="aadd">${pick("जतन करा","Save")}</button><small>${pick("तुमच्या आरत्या आणि फोटो फक्त याच फोनवर राहतात. पाठभेद असू शकतात.","Your additions stay on this phone. Versions vary.")}</small></div>`;
+ box.querySelectorAll("[data-a]").forEach(c=>{const i=+c.dataset.a;c.querySelector("span").textContent=all[i][0];c.onclick=()=>openAarti(all[i],i<AARTI.length?i:99);});
+ $("today_a").onclick=()=>openAarti(all[day],day);
+ $("aq").oninput=()=>{const q=$("aq").value.trim();box.querySelectorAll("[data-a]").forEach(c=>c.hidden=!!q&&!all[c.dataset.a].join(" ").includes(q));};
  $("aadd").onclick=()=>{const n=$("an").value.trim(),t=$("at").value.trim();if(!n||!t)return;try{localStorage.setItem("aarti",JSON.stringify([...mine,[n,t]]));bhakti();}catch(e){}};}
 add(["भक्ती"],["Devotion"]);
+add(["अधिक"],["More"]);
+{const nav=document.querySelector("nav"),m=document.createElement("button"),sheet=document.createElement("div");m.id="more";m.type="button";m.textContent="अधिक";nav.append(m);sheet.id="sheet";sheet.hidden=true;sheet.dataset.no="";document.body.append(sheet);
+ m.onclick=()=>{sheet.innerHTML="";[["fest","🪔 सण-मुहूर्त","🪔 Festivals and muhurta"],["gita","📖 भगवद्गीता","📖 Bhagavad Gita"],["arth","❓ अर्थ (शब्दकोश)","❓ Glossary"]].forEach(x=>{const b=document.createElement("button");b.className="alt";b.textContent=pick(x[1],x[2]);b.onclick=()=>{sheet.hidden=true;nav.querySelector(`[data-t="${x[0]}"]`).click();};sheet.append(b);});sheet.hidden=!sheet.hidden;};
+ tabs.forEach(b=>b.addEventListener("click",()=>{sheet.hidden=true;m.setAttribute("aria-pressed",["fest","gita","arth"].includes(b.dataset.t));m.style.background=["fest","gita","arth"].includes(b.dataset.t)?"var(--tint)":"";}));}
 tabs.forEach(b=>b.addEventListener("click",()=>{try{sessionStorage.setItem("tab",b.dataset.t);}catch(e){}scrollTo(0,0);}));
 setTimeout(()=>{try{const t=sessionStorage.getItem("tab"),b=t&&document.querySelector(`nav [data-t="${t}"]`);if(b)b.click();}catch(e){}});
+// कुंडलीची झलक
+function snapshot(P,lag,cur){const m=P[1].l,T_=(a,b)=>`<div><small>${a}</small><br><b>${b}</b></div>`;
+ return `<div class="wide tiles">${T_(pick("लग्न","Ascendant"),nm2(RASHI[lag]))}${T_(pick("रास","Moon sign"),nm2(RASHI[P[1].r]))}${T_(pick("नक्षत्र · चरण","Star · pada"),nm2(NAK[Math.floor(m/(40/3))])+" · "+(Math.floor(m%(40/3)/(10/3))+1))}${T_(pick("महादशा","Mahadasha"),nm2(cur||"—"))}</div>`;}
+// उलगडलेलं गणित: सूत्र, आकडे, उत्तर
+const steps=(title,rows)=>`<h2 data-no>${title}</h2><div data-no>${rows.map(r=>`<p><b>${r[0]}</b><br><small>${r[1]}</small><br>${r[2]}</p>`).join("")}</div>`;
+function workedDay(x){const m=moonS(x),su=n360(sun(x)-ayan(x)),e=elong(x),y=n360(m+su),f=v=>v.toFixed(2)+"°";
+ return steps(pick("प्रगत गणित: आजचं पंचांग कसं निघालं","Advanced: how today's panchang is worked out"),[
+ [pick("तिथी","Tithi"),pick("(चंद्र − रवी) ÷ १२°","(Moon − Sun) ÷ 12°"),`${f(e)} ÷ 12 = ${(e/12).toFixed(3)} → ${Math.floor(e/12)+1} / 30`],
+ [pick("नक्षत्र","Nakshatra"),pick("चंद्र निरयन अंश ÷ १३°२०′","Moon's sidereal longitude ÷ 13°20′"),`${f(m)} ÷ 13.333 → ${Math.floor(m/(40/3))+1} · ${nm2(NAK[Math.floor(m/(40/3))])}`],
+ [pick("योग","Yoga"),pick("(रवी + चंद्र) ÷ १३°२०′","(Sun + Moon) ÷ 13°20′"),`(${f(su)} + ${f(m)}) = ${f(y)} → ${Math.floor(y/(40/3))+1} / 27`],
+ [pick("करण","Karana"),pick("(चंद्र − रवी) ÷ ६°","(Moon − Sun) ÷ 6°"),`${f(e)} ÷ 6 → ${Math.floor(e/6)+1} / 60`]]);}
+function workedChart(d,P,lag,asc){const m=P[1].l,a=asc%360,f=v=>v.toFixed(2)+"°";
+ return steps(pick("प्रगत गणित: तुमची रास आणि लग्न कसं निघालं","Advanced: how your sign and ascendant are worked out"),[
+ [pick("जन्मरास","Moon sign"),pick("चंद्र निरयन अंश ÷ ३०°","Moon's sidereal longitude ÷ 30°"),`${f(m)} ÷ 30 → ${Math.floor(m/30)+1} · ${nm2(RASHI[Math.floor(m/30)])}`],
+ [pick("नक्षत्र चरण","Pada"),pick("नक्षत्रातले अंश ÷ ३°२०′","Degrees inside the star ÷ 3°20′"),`${f(m%(40/3))} ÷ 3.333 → ${Math.floor(m%(40/3)/(10/3))+1}`],
+ [pick("लग्न","Ascendant"),pick("पूर्व क्षितिजावरचा सायन अंश − अयनांश","Eastern horizon point minus ayanamsa"),`${f(n360(a+ayan(d)))} − ${f(ayan(d))} = ${f(a)} → ${nm2(RASHI[lag])}`]]);}
+function savBars(v){return `<h2 data-no>${pick("अष्टकवर्ग आलेख","Ashtakavarga graph")}</h2><div data-no>${v.map((n,i)=>`<div class="meter"><span>${nm2(RASHI[i])}</span><span><i style="width:${Math.min(100,n*2)}%;${n>=28?"background:#2e8b57":""}"></i></span><b>${n}</b></div>`).join("")}</div>`;}
+// आजच्या पंचांगाचा सोपा अर्थ
+function dayMeaning(x,v){const t=Math.floor(elong(x)/12),n=Math.floor(moonS(x)/(40/3));
+ const TG=[["नंदा","आनंदाची कामं, कला, खरेदी","joyful work, art, shopping"],["भद्रा","आरोग्य, प्रवास, नवीन काम","health, travel, new work"],["जया","स्पर्धा आणि अडथळे पार करण्याची कामं","competition and obstacles"],["रिक्ता","साफसफाई, जुनी कामं संपवणं; नवीन शुभारंभ टाळतात","clearing up; new starts avoided"],["पूर्णा","महत्त्वाची आणि पूर्णत्वाची कामं","important and completing work"]][t%5];
+ const NT=[[[3,11,20,25],"ध्रुव (स्थिर)","घर, झाड लावणं, टिकणारी कामं","fixed: homes, planting"],[[6,14,21,22,23],"चर","प्रवास आणि वाहन","movable: travel, vehicles"],[[1,9,10,19,24],"उग्र","कठोर निर्णय; शुभ कार्य टाळतात","fierce: tough tasks"],[[2,15],"मिश्र","नेहमीची कामं","mixed: routine work"],[[0,7,12],"क्षिप्र (हलकं)","व्यापार, अभ्यास, औषध सुरू करणं","swift: trade, study"],[[4,13,16,26],"मृदु","कला, मैत्री, नवीन वस्त्र","gentle: art, friendship"],[[5,8,17,18],"तीक्ष्ण","शस्त्रक्रिया, संशोधन यांसारखी कामं","sharp: research, surgery"]].find(a=>a[0].includes(n));
+ const VD=[["सूर्य: सरकारी कामं, आरोग्य","Sun: official work, health"],["चंद्र: प्रवास, घर, मन","Moon: travel, home"],["मंगळ: धाडस, जमीन; वाद टाळा","Mars: courage, land; avoid quarrels"],["बुध: अभ्यास, व्यवहार","Mercury: study, dealings"],["गुरू: धर्म, शिक्षण, शुभ कामं","Jupiter: learning, auspicious work"],["शुक्र: कला, खरेदी, नातेसंबंध","Venus: art, shopping, relations"],["शनी: शिस्त, दीर्घ कामं","Saturn: discipline, long tasks"]][v];
+ return tbl(pick("आजचा दिवस: सखोल तपशील आणि अर्थ","Day in detail: what it means"),[[pick("तिथी प्रकार","Tithi type"),pick("<b>"+TG[0]+"</b><br>"+TG[1],TG[2])],[pick("नक्षत्र स्वभाव","Star nature"),pick("<b>"+NT[1]+"</b><br>"+NT[2],NT[3])],[pick("वाराचा स्वामी","Weekday lord"),pick(...VD)]]);}
+function weekAhead(P){const now=NOW(),jn=Math.floor(P[1].l/(40/3)),rows=[];
+ for(let i=0;i<7;i++){const x=now+i,m=moonS(x),h=(Math.floor(m/30)-P[1].r+12)%12+1,t=((Math.floor(m/(40/3))-jn+27)%27)%9,n=([1,3,6,7,10,11].includes(h)?1:0)+([0,2,4,6].includes(t)?0:1);
+  rows.push([fmtD(x),["🟠 "+pick("सावकाश","Go gently"),"🟡 "+pick("मध्यम","Average"),"🟢 "+pick("अनुकूल","Good")][n]+(h==8?"<br>"+pick("चंद्र आठवा: धोका टाळा","8th Moon: avoid risk"):"")]);}
+ return tbl(pick("तुमचा आजचा दिवस आणि पुढचे ७ दिवस","The next 7 days for you"),rows);}
+function kootGraph(rows){const WHAT=["स्वभावाचा अहंभाव आणि समज","एकमेकांवर प्रभाव","आरोग्य आणि भाग्य","शारीरिक जुळवणी","विचारांची मैत्री","स्वभाव: देव, मनुष्य, राक्षस","कुटुंब आणि आर्थिक स्थैर्य","प्रकृती आणि संतती"],EN=["temperament and ego","mutual influence","wellbeing and luck","physical harmony","mental friendship","nature","family and finances","constitution and children"];
+ return `<h2 data-no>${pick("गुण आलेख आणि अर्थ","Score graph and meaning")}</h2><div data-no>${rows.map((r,i)=>`<div class="meter"><span>${nm2(r[0])}</span><span><i style="width:${r[1]/r[2]*100}%;${r[1]/r[2]>=.5?"background:#2e8b57":"background:#c0392b"}"></i></span><b>${r[1]}/${r[2]}</b></div><small>${pick(WHAT[i],EN[i])} · ${r[1]==r[2]?pick("पूर्ण जुळतं","full"):r[1]==0?pick("जुळत नाही, अपवाद तपासा","none, check exceptions"):pick("अंशतः","partial")}</small>`).join("")}</div>`;}
+function workedSun(rise,set,v){const len=set-rise,k=[8,2,7,5,6,4,3][v],hm=x=>(x*1440).toFixed(0)+pick(" मिनिटे"," min");
+ return steps(pick("प्रगत गणित: राहू काळ आणि अयनांश","Advanced: Rahu kaal and ayanamsa"),[[pick("दिनमान","Day length"),pick("सूर्यास्त − सूर्योदय","Sunset − sunrise"),`${clock(set)} − ${clock(rise)} = ${hm(len)}`],[pick("राहू काळ","Rahu kaal"),pick("दिनमान ÷ ८; आजचा भाग ","Day ÷ 8; today's part ")+k,`${hm(len/8)} × ${k-1} + ${clock(rise)} = ${clock(rise+len*(k-1)/8)}`],[pick("अयनांश","Ayanamsa"),pick("२३.८५३° + १.३९७° × (२००० पासून शतकं)","23.853° + 1.397° × centuries since 2000"),dms(ayan(rise))]]);}
+function workedDasha(P){const l=P[1].l,n=Math.floor(l/(40/3)),Y=DYr[n%9],left=1-l%(40/3)/(40/3),nv=Math.floor(l/(10/3))%12;
+ return steps(pick("प्रगत गणित: दशा शिल्लक आणि नवमांश","Advanced: dasha balance and navamsa"),[[pick("महादशा शिल्लक","Dasha balance"),pick("नक्षत्राचा उरलेला भाग × स्वामीची वर्षं","Unused part of star × lord's years"),`${left.toFixed(4)} × ${Y} = ${(left*Y).toFixed(2)} (${nm2(DLn[n%9])})`],[pick("चंद्र नवमांश","Moon navamsa"),pick("अंश ÷ ३°२०′, मग १२ ने भागून बाकी","Degrees ÷ 3°20′, remainder by 12"),`${l.toFixed(2)}° ÷ 3.333 = ${Math.floor(l/(10/3))} → ${nm2(RASHI[nv])}`]]);}
 // अर्थ: [शब्द, अर्थ, word, meaning]
 const M=[
 ["चौघडिया","दिवसाचे आठ भाग. अमृत, शुभ, लाभ चांगले; चल मध्यम; उद्वेग, काळ, रोग टाळतात.","Choghadiya","Eight parts of the day. Amrit, Shubh and Labh are good, Chal is medium, Udveg, Kaal and Rog are avoided."],
@@ -1005,8 +1082,8 @@ $("lang").onclick=()=>{lang=lang=="mr"?"en":"mr";$("lang").textContent=lang=="en
  arth();today();if(!$("fest").hidden)fest();if(!$("gita").hidden)gita();if(!$("bhakti").hidden)bhakti();if($("out").innerHTML)show();if($("mout").innerHTML)$("mgo").click();tx(document.body);};
 // प्रत्येक शीर्षक आणि त्याचा मजकूर वेगळ्या कार्डमध्ये
 function cards(box){box.querySelectorAll(":scope>h2").forEach(h=>{const c=document.createElement("div");c.className="card";h.before(c);c.append(h);
- while(c.nextSibling&&!["H2","BUTTON"].includes(c.nextSibling.nodeName)&&!(c.nextSibling.nodeName=="SMALL"&&!c.nextSibling.nextSibling))c.append(c.nextSibling);});}
-const GROUPS={tout:[["मुख्य","Main",null],["वेळा","Timings",/सखोल तपशील|in detail|चौघडिया|होरे|विशेष|Choghadiya|horas|special/],["कॅलेंडर","Calendar",/कॅलेंडर|महत्त्वाचे|calendar|important/],["गणित","Maths",/आजचं गणित|Today's maths/]],
+ while(c.nextSibling&&!["H2","BUTTON"].includes(c.nextSibling.nodeName)&&!c.nextSibling.classList?.contains("tiles")&&!(c.nextSibling.nodeName=="SMALL"&&!c.nextSibling.nextSibling))c.append(c.nextSibling);});}
+const GROUPS={tout:[["मुख्य","Main",null],["वेळा","Timings",/सखोल तपशील|in detail|चौघडिया|होरे|विशेष|Choghadiya|horas|special/],["कॅलेंडर","Calendar",/कॅलेंडर|महत्त्वाचे|calendar|important/],["गणित","Maths",/आजचं गणित|प्रगत गणित|Today's maths|Advanced/]],
  out:[["सार","Summary",null],["अहवाल","Report",/जीवन अहवाल|Life report/],["चार्ट","Charts",/सप्तमांश|द्वादशांश|षष्ट्यंश|Saptamsha|Dwadashamsha|Shashtiamsha|लग्न कुंडली|नवमांश|द्रेष्काण|दशमांश|ग्रह कुठे|सखोल|Birth chart|Navamsa|Drekkana|Dashamsha|Planet positions|Detailed/],["दशा","Dasha",/महादश|अंतर्दशा|प्रत्यंतर|योगिनी|Pratyantar|Yogini|साडेसाती|Mahadasha|Sade/],["फल","Reading",/गीत|Gita|स्थानांचं|योग$|योग\b|जुळवणी|सविस्तर|houses|Yogas|matching|explained/],["पद्धती","Systems",/KP|जैमिनी|Jaimini|वर्षफल|Varshphal|विंशोपक|Vimshopaka|जन्मवेळ संवेदनशीलता|Time sensitivity/],["गणित","Maths",/खगोल गणित|Astronomy|प्रगत गणित|अष्टकवर्ग|Advanced|Ashtakavarga/]]};
 const open_={tout:0,out:0};
 function group(id){const box=$(id),G=GROUPS[id];let bar=box.querySelector(":scope>.jump");
